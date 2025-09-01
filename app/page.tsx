@@ -1,103 +1,203 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Download, ExternalLink, Filter } from "lucide-react"
+import { SocialShare } from "@/components/social-share"
+
+// Mock data for law files
+const mockFiles = [
+  {
+    id: 1,
+    name: "Employment Rights Guide",
+    category: "Employment Law",
+    description: "Comprehensive guide to employee rights and workplace protections",
+    fileUrl: "/files/employment-rights.pdf",
+    downloadCount: 1247,
+    createdAt: "2024-01-15",
+    isVisible: true,
+  },
+  {
+    id: 2,
+    name: "Small Business Legal Checklist",
+    category: "Business Law",
+    description: "Essential legal requirements for starting and running a small business",
+    fileUrl: "/files/business-checklist.pdf",
+    downloadCount: 892,
+    createdAt: "2024-01-20",
+    isVisible: true,
+  },
+  {
+    id: 3,
+    name: "Tenant Rights Handbook",
+    category: "Housing Law",
+    description: "Know your rights as a tenant and how to protect yourself",
+    fileUrl: "/files/tenant-rights.pdf",
+    downloadCount: 2156,
+    createdAt: "2024-01-10",
+    isVisible: false,
+  },
+  {
+    id: 4,
+    name: "Family Law FAQ",
+    category: "Family Law",
+    description: "Frequently asked questions about divorce, custody, and family matters",
+    fileUrl: "/files/family-law-faq.pdf",
+    downloadCount: 743,
+    createdAt: "2024-01-25",
+    isVisible: true,
+  },
+  {
+    id: 5,
+    name: "Consumer Protection Guide",
+    category: "Consumer Law",
+    description: "Protect yourself from fraud and understand your consumer rights",
+    fileUrl: "/files/consumer-protection.pdf",
+    downloadCount: 1089,
+    createdAt: "2024-01-18",
+    isVisible: true,
+  },
+  {
+    id: 6,
+    name: "Immigration Process Overview",
+    category: "Immigration Law",
+    description: "Step-by-step guide to common immigration procedures",
+    fileUrl: "/files/immigration-overview.pdf",
+    downloadCount: 1534,
+    createdAt: "2024-01-12",
+    isVisible: false,
+  },
+]
+
+const categories = [
+  "All",
+  "Employment Law",
+  "Business Law",
+  "Housing Law",
+  "Family Law",
+  "Consumer Law",
+  "Immigration Law",
+]
+
+export default function HomePage() {
+  const [selectedCategory, setSelectedCategory] = useState("All")
+
+  const visibleFiles = mockFiles.filter((file) => file.isVisible)
+  const filteredFiles =
+    selectedCategory === "All" ? visibleFiles : visibleFiles.filter((file) => file.category === selectedCategory)
+
+  const handleDownload = (file: (typeof mockFiles)[0]) => {
+    // In a real app, this would trigger the actual file download
+    console.log(`Downloading: ${file.name}`)
+  }
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b bg-card">
+        <div className="container mx-auto px-4 py-6">
+          <div className="text-center space-y-2">
+            <h1 className="text-3xl font-bold text-foreground">Legal Resource Collective</h1>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Access essential legal documents and guides to understand your rights and navigate legal processes with
+              confidence.
+            </p>
+          </div>
         </div>
+      </header>
+
+      {/* Category Filter */}
+      <div className="container mx-auto px-4 py-6">
+        <div className="flex items-center gap-2 mb-6">
+          <Filter className="h-4 w-4 text-muted-foreground" />
+          <span className="text-sm font-medium text-muted-foreground">Filter by category:</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {categories.map((category) => (
+            <Button
+              key={category}
+              variant={selectedCategory === category ? "default" : "outline"}
+              size="sm"
+              onClick={() => setSelectedCategory(category)}
+              className="text-sm"
+            >
+              {category}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      {/* Files Grid */}
+      <main className="container mx-auto px-4 pb-12">
+        <div className="grid gap-4 md:gap-6">
+          {filteredFiles.map((file) => (
+            <Card key={file.id} className="hover:shadow-md transition-shadow">
+              <CardHeader className="pb-3">
+                <div className="flex items-start justify-between">
+                  <div className="space-y-1 flex-1">
+                    <CardTitle className="text-lg">{file.name}</CardTitle>
+                    <CardDescription className="text-sm">{file.description}</CardDescription>
+                  </div>
+                  <Badge variant="secondary" className="ml-4 shrink-0">
+                    {file.category}
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                    <span>{file.downloadCount.toLocaleString()} downloads</span>
+                    <span>Added {new Date(file.createdAt).toLocaleDateString()}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <SocialShare
+                      title={file.name}
+                      description={file.description}
+                      url={`${typeof window !== "undefined" ? window.location.origin : ""}#file-${file.id}`}
+                    />
+                    <Button size="sm" onClick={() => handleDownload(file)} className="gap-2">
+                      <Download className="h-4 w-4" />
+                      Download
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {filteredFiles.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">No files found in this category.</p>
+          </div>
+        )}
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="border-t bg-card mt-12">
+        <div className="container mx-auto px-4 py-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-muted-foreground">
+              © 2024 Legal Resource Collective. Educational resources only.
+            </p>
+            <div className="flex items-center gap-4">
+              <SocialShare
+                title="Legal Resource Collective"
+                description="Access essential legal documents and guides to understand your rights and navigate legal processes with confidence."
+                className="text-sm"
+              />
+              <Button variant="outline" size="sm" asChild>
+                <a href="/admin" className="gap-2">
+                  <ExternalLink className="h-4 w-4" />
+                  Admin Dashboard
+                </a>
+              </Button>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
-  );
+  )
 }
